@@ -30,7 +30,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   useEffect(() => {
     const siteImages = [
       BRICK_SRC,
-      '/assets/Salesforce Lego.png',
+      '/assets/Salesforce Lego v2.png',
       '/assets/Amazon Lego.png',
       '/assets/AISC Lego.png',
       '/assets/PS Lego.png',

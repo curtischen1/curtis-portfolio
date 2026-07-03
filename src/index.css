@@ -1404,4 +1404,30 @@ html {
 
 .notion-face-bounce {
   animation: face-settle 0.8s ease-out 1.3s both;
+  cursor: pointer;
+}
+
+/* Hover replay of the jump. Duplicate keyframes on the inner img (not the
+   wrap): the wrap owns the one-time load animation, and swapping animation
+   names on the same element would re-run the load bounce on mouse-out. */
+@keyframes face-jump {
+  0% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(-12px);
+  }
+  40% {
+    transform: translateY(0);
+  }
+  55% {
+    transform: translateY(-7px);
+  }
+  70% {
+    transform: translateY(0);
+  }
+}
+
+.notion-face-bounce:hover .hero__portrait {
+  animation: face-jump 0.8s ease-out;
 }

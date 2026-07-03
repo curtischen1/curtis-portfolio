@@ -26,7 +26,7 @@ const timelineData = [
     company: 'Salesforce',
     role: 'Associate Product Manager',
     description: 'AI B2B SaaS, excited to learn!',
-    image: '/assets/Salesforce Lego.png',
+    image: '/assets/Salesforce Lego v2.png',
   },
   {
     year: '2025',
@@ -359,6 +359,17 @@ export function Timeline() {
 
   const activeSnapBrick = getActiveSnapBrick();
 
+  // Lift + spotlight: the hovered/clicked brick lifts slightly while the
+  // rest of the stack dims, so the lifted brick reads as "pulled out for
+  // a closer look". Only active once the reveal animation is done.
+  // A click pins the lift to that brick; hover only lifts when nothing
+  // is pinned.
+  const activeIndex = animComplete ? (clickedIndex ?? hoveredIndex) : null;
+
+  // Tooltip content: a click pins the selection, so hover can't swap out
+  // content the user deliberately chose. With nothing pinned, hover previews.
+  const tooltipIndex = clickedIndex ?? hoveredIndex;
+
   return (
     <section
       ref={sectionRef}
@@ -395,23 +406,30 @@ export function Timeline() {
               const animatedTop = getBrickAnimatedTop(index);
               const left   = index % 2 === 0 ? X_OFFSET : 0;
               const zIndex = totalBricks - index;
+              const lifted = activeIndex === index;
+              const dimmed = activeIndex !== null && activeIndex !== index;
 
               return (
                 <div
                   key={item.company}
                   data-brick={item.company.toLowerCase().replace(/\s+/g, '-')}
-                  className="timeline__brick"
+                  className={`timeline__brick${animComplete ? ' timeline__brick--live' : ''}`}
                   onMouseEnter={() => (canHover && animComplete && visible) ? setHoveredIndex(index) : undefined}
                   onMouseLeave={() => canHover ? setHoveredIndex(null) : undefined}
-                  onClick={() => (animComplete && visible) ? setClickedIndex(index) : undefined}
+                  onClick={() => (animComplete && visible) ? setClickedIndex((prev) => (prev === index ? null : index)) : undefined}
                   style={{
                     top: animatedTop,
                     left,
                     width: BRICK_WIDTH,
                     height: BRICK_HEIGHT,
-                    zIndex,
+                    zIndex: lifted ? totalBricks + 1 : zIndex,
                     cursor: visible ? 'pointer' : 'default',
                     opacity,
+                    // Dim via filter, not opacity: the brick stays fully
+                    // opaque so it keeps covering the studs of the brick
+                    // below, but its colors wash out toward the background.
+                    filter: dimmed ? 'contrast(0.28) brightness(1.5)' : undefined,
+                    transform: lifted ? 'translateY(-8px) scale(1.03)' : undefined,
                     pointerEvents: visible ? 'auto' : 'none',
                   }}
                 >
@@ -457,7 +475,7 @@ export function Timeline() {
             >
               click a block to learn more
             </div>
-            {(hoveredIndex ?? clickedIndex) !== null && (
+            {tooltipIndex !== null && (
               <>
                 {/* Desktop: tooltip renders inline in the right column */}
                 <div className="timeline__tooltip timeline__tooltip--inline">
@@ -470,13 +488,13 @@ export function Timeline() {
                     <X size={20} strokeWidth={3} />
                   </button>
                   <div className="timeline__tooltip-company">
-                    {timelineData[(hoveredIndex ?? clickedIndex)!].company}
+                    {timelineData[tooltipIndex].company}
                   </div>
                   <div className="timeline__tooltip-role">
-                    {timelineData[(hoveredIndex ?? clickedIndex)!].role}
+                    {timelineData[tooltipIndex].role}
                   </div>
                   <div className="timeline__tooltip-desc">
-                    {timelineData[(hoveredIndex ?? clickedIndex)!].description}
+                    {timelineData[tooltipIndex].description}
                   </div>
                 </div>
 
@@ -498,13 +516,13 @@ export function Timeline() {
                         <X size={20} strokeWidth={3} />
                       </button>
                       <div className="timeline__tooltip-company">
-                        {timelineData[(hoveredIndex ?? clickedIndex)!].company}
+                        {timelineData[tooltipIndex].company}
                       </div>
                       <div className="timeline__tooltip-role">
-                        {timelineData[(hoveredIndex ?? clickedIndex)!].role}
+                        {timelineData[tooltipIndex].role}
                       </div>
                       <div className="timeline__tooltip-desc">
-                        {timelineData[(hoveredIndex ?? clickedIndex)!].description}
+                        {timelineData[tooltipIndex].description}
                       </div>
                     </div>
                   </>,

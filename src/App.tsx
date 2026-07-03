@@ -68,7 +68,7 @@ export default function App() {
         {currentPage === 'home' && (
           <div key="home" className="home-stage max-w-5xl mx-auto">
             <div className="page-enter">
-              <Hero />
+              <Hero onNavigate={handleNavigate} />
             </div>
             <div className="page-enter-delayed">
               <Timeline />

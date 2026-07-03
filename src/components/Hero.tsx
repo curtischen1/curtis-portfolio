@@ -1,7 +1,11 @@
 import { MapPin } from 'lucide-react';
 import { SlantedUnderline } from './SlantedUnderline';
 
-export function Hero() {
+interface HeroProps {
+  onNavigate: (page: 'home' | 'writing' | 'about') => void;
+}
+
+export function Hero({ onNavigate }: HeroProps) {
   return (
     <div className="design-canvas design-canvas--hero" style={{ ['--canvas-design-height' as never]: '600px' }}>
       <section className="hero">
@@ -10,13 +14,21 @@ export function Hero() {
             <span className="hero__title-greeting">Hey, I'm</span>{' '}
             <span className="hero__title-name">
               <SlantedUnderline thickness={6} animated>Curtis</SlantedUnderline>
-              <span className="notion-face-bounce hero__portrait-wrap">
+              <a
+                href="/about"
+                className="notion-face-bounce hero__portrait-wrap"
+                aria-label="About Curtis"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('about');
+                }}
+              >
                 <img
                   src="/assets/my-notion-face-portrait.svg"
                   alt="Curtis"
                   className="hero__portrait"
                 />
-              </span>
+              </a>
             </span>
           </h1>
         </div>

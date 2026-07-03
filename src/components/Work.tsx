@@ -64,7 +64,7 @@ export function Work({ onSelectArticle }: WorkProps) {
             <path d="M0 0 L68 4 L36 116 Z" fill="#0F0F0F" />
           </svg>
           <img
-            src="/assets/tree_writer_grounded.svg"
+            src="/assets/tree_writer_petals_animated.svg"
             alt=""
             className="work__mascot-img"
           />

@@ -194,10 +194,16 @@ export function Timeline() {
   useEffect(() => {
     const ctx = new AudioContext();
     audioCtxRef.current = ctx;
-    fetch('/assets/lego-click.wav')
-      .then((r) => r.arrayBuffer())
-      .then((buf) => ctx.decodeAudioData(buf))
-      .then((decoded) => { audioBufferRef.current = decoded; });
+    // Small AAC first (~23 KB); fall back to the original WAV if this
+    // browser can't decode it, so the click never goes silent.
+    const load = (src: string) =>
+      fetch(src)
+        .then((r) => r.arrayBuffer())
+        .then((buf) => ctx.decodeAudioData(buf));
+    load('/assets/lego-click.m4a')
+      .catch(() => load('/assets/lego-click.wav'))
+      .then((decoded) => { audioBufferRef.current = decoded; })
+      .catch(() => {});
   }, []);
 
   function playClick() {

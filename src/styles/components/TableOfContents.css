@@ -13,12 +13,16 @@
 .lego-row .lego-face,
 .lego-row .lego-top { fill: var(--color-card); transition: fill 0.18s ease; }
 .lego-row .lego-label { color: #0F0F0F; transition: color 0.18s ease; }
-.lego-row:hover .lego-face,
-.lego-row:hover .lego-top { fill: #0F0F0F; }
-.lego-row:hover .lego-studs path,
-.lego-row:hover .lego-studs line { stroke: var(--color-card); }
-.lego-row:hover .lego-studs path[fill] { fill: #0F0F0F; }
-.lego-row:hover .lego-label { color: var(--color-card); }
+/* Hover inversion only on devices with a mouse; on phones a tap would
+   otherwise leave the block stuck black after scrolling to the section. */
+@media (hover: hover) and (pointer: fine) {
+  .lego-row:hover .lego-face,
+  .lego-row:hover .lego-top { fill: #0F0F0F; }
+  .lego-row:hover .lego-studs path,
+  .lego-row:hover .lego-studs line { stroke: var(--color-card); }
+  .lego-row:hover .lego-studs path[fill] { fill: #0F0F0F; }
+  .lego-row:hover .lego-label { color: var(--color-card); }
+}
 
 .lego-row__number {
   position: absolute;

@@ -10,6 +10,12 @@ import { Footer } from './components/Footer';
 
 type Page = 'home' | 'writing' | 'about';
 
+// After the first page view, page switches use a gentler entrance (see
+// [data-nav="repeat"] in index.css). Set before the next page renders.
+function markRepeatNavigation() {
+  document.documentElement.dataset.nav = 'repeat';
+}
+
 // URL is the source of truth: /, /about, /writing, /writing/<article id>.
 function getRouteFromPath(): { page: Page; article: Article | null } {
   const [first, second] = window.location.pathname.replace(/^\/|\/$/g, '').split('/');
@@ -29,6 +35,7 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = () => {
+      markRepeatNavigation();
       const route = getRouteFromPath();
       setCurrentPage(route.page);
       setSelectedArticle(route.article);
@@ -62,6 +69,7 @@ export default function App() {
   }, []);
 
   function handleNavigate(page: Page) {
+    markRepeatNavigation();
     const url = page === 'home' ? '/' : `/${page}`;
     window.history.pushState(null, '', url);
     setCurrentPage(page);
@@ -69,11 +77,13 @@ export default function App() {
   }
 
   function openArticle(article: Article) {
+    markRepeatNavigation();
     window.history.pushState(null, '', `/writing/${article.id}`);
     setSelectedArticle(article);
   }
 
   function closeArticle() {
+    markRepeatNavigation();
     window.history.pushState(null, '', '/writing');
     setSelectedArticle(null);
   }

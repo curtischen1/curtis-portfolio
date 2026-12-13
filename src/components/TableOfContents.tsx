@@ -18,7 +18,7 @@ const NEGATIVE_MARGIN = -95.5 * SCALE;
 const X_NUDGE_BY_INDEX = [1.9, 3.0, 3.8, 5.7].map((v) => v * SCALE);
 // Per-block vertical nudges (index 0 = top block). Positive = down.
 // Applied as translateY so it doesn't push the blocks below it.
-const Y_NUDGE_BY_INDEX = [-1, -1, 0, 0].map((v) => v * SCALE);
+const Y_NUDGE_BY_INDEX = [-1, -1, -1, -1].map((v) => v * SCALE);
 
 interface Props {
   sections: TocItem[];

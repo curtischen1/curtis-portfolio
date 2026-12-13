@@ -5,25 +5,33 @@ import { Timeline } from './components/Timeline';
 import { Work } from './components/Work';
 import { About } from './components/About';
 import { ArticleView } from './components/Article';
-import { type Article } from './data/articles';
+import { articles, type Article } from './data/articles';
 import { Footer } from './components/Footer';
 
 type Page = 'home' | 'writing' | 'about';
 
-function getPageFromPath(): Page {
-  const path = window.location.pathname.replace(/^\//, '');
-  if (path === 'about' || path === 'writing') return path;
-  return 'home';
+// URL is the source of truth: /, /about, /writing, /writing/<article id>.
+function getRouteFromPath(): { page: Page; article: Article | null } {
+  const [first, second] = window.location.pathname.replace(/^\/|\/$/g, '').split('/');
+  if (first === 'writing') {
+    const article = articles.find((a) => a.id === second) ?? null;
+    // Unknown article id: show the list and tidy the URL instead of a broken page.
+    if (second && !article) window.history.replaceState(null, '', '/writing');
+    return { page: 'writing', article };
+  }
+  if (first === 'about') return { page: 'about', article: null };
+  return { page: 'home', article: null };
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<Page>(getPageFromPath);
-  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const [currentPage, setCurrentPage] = useState<Page>(() => getRouteFromPath().page);
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(() => getRouteFromPath().article);
 
   useEffect(() => {
     const onPopState = () => {
-      setCurrentPage(getPageFromPath());
-      setSelectedArticle(null);
+      const route = getRouteFromPath();
+      setCurrentPage(route.page);
+      setSelectedArticle(route.article);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -60,6 +68,16 @@ export default function App() {
     setSelectedArticle(null);
   }
 
+  function openArticle(article: Article) {
+    window.history.pushState(null, '', `/writing/${article.id}`);
+    setSelectedArticle(article);
+  }
+
+  function closeArticle() {
+    window.history.pushState(null, '', '/writing');
+    setSelectedArticle(null);
+  }
+
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#F1EEE1' }}>
       <Header currentPage={currentPage} onNavigate={handleNavigate} />
@@ -78,7 +96,7 @@ export default function App() {
 
         {currentPage === 'writing' && !selectedArticle && (
           <div key="writing" className="max-w-4xl mx-auto">
-            <Work onSelectArticle={setSelectedArticle} />
+            <Work onSelectArticle={openArticle} />
           </div>
         )}
 
@@ -86,7 +104,7 @@ export default function App() {
           <div key={`article-${selectedArticle.id}`} className="max-w-6xl mx-auto page-enter">
             <ArticleView
               article={selectedArticle}
-              onBack={() => setSelectedArticle(null)}
+              onBack={closeArticle}
             />
           </div>
         )}

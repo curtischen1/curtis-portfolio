@@ -1,5 +1,6 @@
 import { articles, type Article } from '../data/articles';
 import { SlantedUnderline } from './SlantedUnderline';
+import { isPlainClick } from './isPlainClick';
 
 interface WorkProps {
   onSelectArticle: (article: Article) => void;
@@ -28,9 +29,14 @@ export function Work({ onSelectArticle }: WorkProps) {
       <div className="page-enter-delayed">
         <div className="work__grid">
           {articles.map((article) => (
-            <article
+            <a
               key={article.id}
-              onClick={() => onSelectArticle(article)}
+              href={`/writing/${article.id}`}
+              onClick={(e) => {
+                if (!isPlainClick(e)) return; // let Cmd/Ctrl-click open a new tab
+                e.preventDefault();
+                onSelectArticle(article);
+              }}
               className="work__card"
             >
               <div className="work__cover">
@@ -48,7 +54,7 @@ export function Work({ onSelectArticle }: WorkProps) {
                 <h2 className="work__card-title">{article.title}</h2>
                 <p className="work__description">{article.description}</p>
               </div>
-            </article>
+            </a>
           ))}
         </div>
 

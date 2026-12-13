@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { SlantedUnderline } from './SlantedUnderline';
+import { isPlainClick } from './isPlainClick';
 
 interface HeroProps {
   onNavigate: (page: 'home' | 'writing' | 'about') => void;
@@ -19,6 +20,7 @@ export function Hero({ onNavigate }: HeroProps) {
                 className="notion-face-bounce hero__portrait-wrap"
                 aria-label="About Curtis"
                 onClick={(e) => {
+                  if (!isPlainClick(e)) return;
                   e.preventDefault();
                   onNavigate('about');
                 }}

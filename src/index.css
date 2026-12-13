@@ -1431,3 +1431,18 @@ html {
 .notion-face-bounce:hover .hero__portrait {
   animation: face-jump 0.8s ease-out;
 }
+
+/* Visitors with "reduce motion" on: skip the bounces, show the underline
+   already drawn. Everyone else is unaffected. */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .page-enter-delayed,
+  .notion-face-bounce,
+  .notion-face-bounce:hover .hero__portrait {
+    animation: none;
+  }
+  .underline-draw {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+  }
+}

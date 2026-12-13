@@ -423,6 +423,19 @@ export function Timeline() {
                   onMouseEnter={() => (canHover && animComplete && visible) ? setHoveredIndex(index) : undefined}
                   onMouseLeave={() => canHover ? setHoveredIndex(null) : undefined}
                   onClick={() => (animComplete && visible) ? setClickedIndex((prev) => (prev === index ? null : index)) : undefined}
+                  // Keyboard: once the build finishes, Tab reaches each brick and
+                  // Enter/Space pins it, same as a click.
+                  role={animComplete && visible ? 'button' : undefined}
+                  tabIndex={animComplete && visible ? 0 : undefined}
+                  aria-pressed={animComplete && visible ? clickedIndex === index : undefined}
+                  aria-label={`${item.company}, ${item.role}, ${item.year}`}
+                  onKeyDown={(e) => {
+                    if (!(animComplete && visible)) return;
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setClickedIndex((prev) => (prev === index ? null : index));
+                    }
+                  }}
                   style={{
                     top: animatedTop,
                     left,

@@ -49,6 +49,7 @@
 }
 
 .work__card {
+  display: block;
   border: 2px solid var(--color-ink);
   background-color: var(--color-card);
   cursor: pointer;

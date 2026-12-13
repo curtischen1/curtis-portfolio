@@ -112,6 +112,9 @@
    as possible without causing horizontal scroll; the negative bottom drops the
    baked ground line onto the footer line. */
 .work__mascot {
+  /* Hidden for now — kept in place so it can be re-enabled by removing this
+     line (markup still lives in Work.tsx). */
+  display: none;
   position: relative;
   width: 36rem;
   margin: 4rem calc(50% - 50vw + 2rem) -6.1rem auto;

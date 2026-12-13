@@ -15,7 +15,7 @@ export function Work({ onSelectArticle }: WorkProps) {
 
         <div className="work__subtitle-row">
           <img
-            src="/assets/Curtis_TypeWriter.png"
+            src="/assets/Curtis_TypeWriter.webp"
             alt="typewriter"
             className="work__typewriter"
           />
@@ -66,6 +66,7 @@ export function Work({ onSelectArticle }: WorkProps) {
           <img
             src="/assets/tree_writer_petals_animated.svg"
             alt=""
+            loading="lazy"
             className="work__mascot-img"
           />
         </div>

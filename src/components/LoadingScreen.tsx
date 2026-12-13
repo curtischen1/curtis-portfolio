@@ -38,7 +38,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       '/assets/KnoWhiz Lego.png',
       '/assets/Telos Lego.png',
       '/assets/ASUCD Lego.png',
-      '/assets/Curtis_TypeWriter.png',
+      '/assets/Curtis_TypeWriter.webp',
       '/assets/arrow_loop.png',
     ];
 

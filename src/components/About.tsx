@@ -4,12 +4,14 @@ function Polaroid({
   rotation = 0,
   width = 280,
   imagePosition = 'center',
+  lazy = false,
 }: {
   src: string;
   caption: string;
   rotation?: number;
   width?: number;
   imagePosition?: string;
+  lazy?: boolean;
 }) {
   return (
     <div
@@ -17,7 +19,13 @@ function Polaroid({
       style={{ transform: `rotate(${rotation}deg)`, width: `${width}px` }}
     >
       <div className="polaroid__frame">
-        <img src={src} alt={caption} style={{ objectPosition: imagePosition }} />
+        <img
+          src={src}
+          alt={caption}
+          loading={lazy ? 'lazy' : undefined}
+          decoding="async"
+          style={{ objectPosition: imagePosition }}
+        />
       </div>
       <p className="polaroid__caption">{caption}</p>
     </div>
@@ -38,7 +46,7 @@ export function About() {
         <div className="page-enter-delayed">
           <div className="about__row">
             <Polaroid
-              src="/assets/baby_curtis.JPEG"
+              src="/assets/baby_curtis.webp"
               caption="Legos on floor not pictured"
               rotation={-3}
               width={270}
@@ -62,7 +70,7 @@ export function About() {
               </p>
             </div>
             <Polaroid
-              src="/assets/curtis_boat.jpg"
+              src="/assets/curtis_boat.webp"
               caption="back to my roots 🇲🇲"
               rotation={4}
               width={270}
@@ -74,16 +82,16 @@ export function About() {
 
           <div className="about__grid">
             <div className="about__grid-cell">
-              <Polaroid src="/assets/elephant-photo.jpg" caption="international relations🌍" rotation={-4} width={270} />
+              <Polaroid lazy src="/assets/elephant-photo.webp" caption="international relations🌍" rotation={-4} width={270} />
             </div>
             <div className="about__grid-cell about__grid-cell--down">
-              <Polaroid src="/assets/curtis_sing.jpg" caption="Lookin' kinda... #sharp" rotation={3} width={270} />
+              <Polaroid lazy src="/assets/curtis_sing.webp" caption="Lookin' kinda... #sharp" rotation={3} width={270} />
             </div>
             <div className="about__grid-cell about__grid-cell--up">
-              <Polaroid src="/assets/curtis_food.jpg" caption="beli-maxxing😋" rotation={-2} width={270} />
+              <Polaroid lazy src="/assets/curtis_food.webp" caption="beli-maxxing😋" rotation={-2} width={270} />
             </div>
             <div className="about__grid-cell about__grid-cell--mid">
-              <Polaroid src="/assets/curtis_senate.JPG" caption="repping STEM students" rotation={4} width={270} />
+              <Polaroid lazy src="/assets/curtis_senate.webp" caption="repping STEM students" rotation={4} width={270} />
             </div>
           </div>
         </div>

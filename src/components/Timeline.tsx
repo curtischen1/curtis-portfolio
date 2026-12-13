@@ -155,6 +155,11 @@ function SnapLinesSVG({ brickIndex, top, left, fading }: { brickIndex: number; t
   );
 }
 
+// Set once the build animation has finished. It lives at module scope, so it
+// survives the Timeline unmounting when you navigate away and come back, but
+// resets on a full page refresh, so the build replays only on reload.
+let hasBuiltThisLoad = false;
+
 // Touch devices fire mouseenter/mouseleave alongside touch events,
 // causing the tooltip to flicker. Disable hover on non-hover devices.
 const canHover =
@@ -164,7 +169,7 @@ export function Timeline() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [clickedIndex, setClickedIndex] = useState<number | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [animComplete, setAnimComplete] = useState(false);
+  const [animComplete, setAnimComplete] = useState(hasBuiltThisLoad);
   const [showLastSnapLines, setShowLastSnapLines] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const snappedBricksRef = useRef<Set<number>>(new Set());
@@ -269,6 +274,7 @@ export function Timeline() {
             const sectionTop = sectionEl.getBoundingClientRect().top + window.scrollY;
             window.scrollTo(0, sectionTop);
           }
+          hasBuiltThisLoad = true;
           setAnimComplete(true);
           document.body.style.overflow = '';
         }, 700);
